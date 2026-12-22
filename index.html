@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#040200" />
+  <title>Shaheen Nexus | مركز قيادة الرئيس التنفيذي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #040200;
+      --surface: #0f0d0a;
+      --surface-2: #18140e;
+      --gold: #FFD700;
+      --gold-dim: rgba(255, 215, 0, 0.16);
+      --border: rgba(255, 215, 0, 0.25);
+      --text: #f5f1e6;
+      --muted: #a99f8c;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(4, 2, 0, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-slot {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold);
+      background: var(--gold-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 13px;
+      text-align: center;
+      line-height: 1.1;
+    }
+    .brand h1 { font-size: 16px; color: var(--gold); font-weight: 800; }
+    .brand p { font-size: 11px; color: var(--muted); }
+    .badge {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      background: var(--gold-dim);
+      font-weight: 700;
+    }
+    main { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .kpi .val { font-size: 20px; font-weight: 800; color: var(--gold); }
+    .kpi .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .card-title { font-size: 15px; font-weight: 700; color: var(--gold); }
+    .pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--ok);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      white-space: nowrap;
+    }
+    .pill.warn {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--warn);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+    .meta { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .btn {
+      background: var(--gold);
+      color: #040200;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+    .unit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,215,0,0.12);
+    }
+    .unit-row:last-child { border-bottom: none; }
+    nav.bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #090705;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 6px;
+      z-index: 30;
+    }
+    nav.bottom button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    nav.bottom button.active {
+      color: var(--gold);
+      background: var(--gold-dim);
+    }
+    #toast {
+      position: fixed;
+      bottom: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #040200;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      display: none;
+      z-index: 40;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <!-- ضع ملف شعار الصقر الذهبي الأصلي shaheen-logo.png هنا دون تعديل -->
+      <div class="logo-slot" title="شعار الصقر الذهبي الأصلي - شاهين">شاهين<br>LOGO</div>
+      <div>
+        <h1>Shaheen Nexus</h1>
+        <p>مركز قيادة الرئيس التنفيذي • مكة المكرمة</p>
+      </div>
+    </div>
+    <span class="badge" id="statusBadge">نشط • RTL</span>
+  </header>
+
+  <main>
+    <div class="kpis">
+      <div class="kpi"><div class="val" id="kpiDeals">3</div><div class="lbl">صفقات B2B نشطة</div></div>
+      <div class="kpi"><div class="val" id="kpiUnits">5/5</div><div class="lbl">وحدات الوكلاء</div></div>
+      <div class="kpi"><div class="val">18h</div><div class="lbl">وفر أسبوعي</div></div>
+    </div>
+
+    <!-- Tab 1: CEO Morning Brief -->
+    <section id="tab-brief" class="section active">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">موجز الصباح التنفيذي (90 ثانية)</div>
+          <span class="pill">تحديث تلقائي</span>
+        </div>
+        <p class="meta">
+          • <strong>أولوية السيولة 1:</strong> اعتماد وإرسال مسودات Gmail المحفوظة لكل من كدانة وجبل عمر، وإضافة بريد ذاخر مكة المعتمد.<br>
+          • <strong>التشغيل الليلي:</strong> فلاتر Gmail التلقائية مفعّلة لتصنيف ردود الشراكات والتنبيهات التقنية.<br>
+          • <strong>بوابة الأمان:</strong> لا يوجد أي إرسال خارجي أو التزام مالي بدون اعتمادك المباشر.
+        </p>
+        <div class="actions">
+          <button class="btn" onclick="refreshFromApi()">تحديث من FastAPI / SQLite</button>
+          <button class="btn btn-outline" onclick="switchTab('deals')">فتح صفقات B2B</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">سجل آخر تشغيل ليلي (SQLite Audit)</div>
+          <span class="pill" id="apiState">وضع محلي</span>
+        </div>
+        <p class="meta" id="auditOutput">جاهز للربط المباشر مع نقطة النهاية /api/brief عند النشر على Render.</p>
+      </div>
+    </section>
+
+    <!-- Tab 2: B2B Deals -->
+    <section id="tab-deals" class="section">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">كدانة للتنمية والتطوير (Kidana)</div>
+          <span class="pill">مسودة جاهزة</span>
+        </div>
+        <p class="meta">المستلم المعتمد: <strong>info@kidana.com.sa</strong><br>المسار: Shaheen Nexus والعمليات الذكية وكفاءة الطاقة.</p>
+        <div class="actions">
+          <button class="btn" onclick="copyText('info@kidana.com.sa')">نسخ البريد</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">إدارة أصول جبل عمر (Jabal Omar)</div>
+          <span class="pill">مسودة جاهزة</span>
+        </div>
+        <p class="meta">المستلم المعتمد: <strong>ceo.office@jabalomar.com.sa</strong><br>المسار: تحسين كفاءة الأصول الفندقية والطاقة النظيفة.</p>
+        <div class="actions">
+          <button class="btn" onclick="copyText('ceo.office@jabalomar.com.sa')">نسخ البريد</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">ذاخر مكة (Thakher Makkah)</div>
+          <span class="pill warn">ينقص البريد المعتمد</span>
+        </div>
+        <p class="meta">الحالة: المسودة محفوظة في Gmail Drafts بانتظار إدخال بريد تطوير الأعمال (تم استبعاد hr@thakher.com لارتداده).</p>
+      </div>
+    </section>
+
+    <!-- Tab 3: Agents & System -->
+    <section id="tab-units" class="section">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">وحدات التشغيل الـ 5 (تقارير مباشرة للرئيس التنفيذي)</div>
+          <span class="pill">جاهز</span>
+        </div>
+        <div class="unit-row"><div><strong>UNIT-01 Orchestrator</strong><div class="meta">موجز الصباح 02:00 ص</div></div><span class="pill">نشط</span></div>
+        <div class="unit-row"><div><strong>UNIT-02 B2B Closer (ARIA)</strong><div class="meta">متابعات الشراكات ثنائية اللغة</div></div><span class="pill">نشط</span></div>
+        <div class="unit-row"><div><strong>UNIT-03 Compliance Guard</strong><div class="meta">حراسة الهوية + منع تسرب المفاتيح</div></div><span class="pill">نشط</span></div>
+        <div class="unit-row"><div><strong>UNIT-04 UNIT-ECO Energy</strong><div class="meta">تدقيق الطاقة واختبار الأسطول</div></div><span class="pill">نشط</span></div>
+        <div class="unit-row"><div><strong>UNIT-05 Android PWA</strong><div class="meta">واجهات جوال RTL فورية</div></div><span class="pill">نشط</span></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom">
+    <button id="nav-brief" class="active" onclick="switchTab('brief')">موجز الصباح</button>
+    <button id="nav-deals" onclick="switchTab('deals')">صفقات B2B</button>
+    <button id="nav-units" onclick="switchTab('units')">الوحدات الـ 5</button>
+  </nav>
+
+  <div id="toast">تم النسخ</div>
+
+  <script>
+    function switchTab(name) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('nav.bottom button').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      document.getElementById('nav-' + name).classList.add('active');
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 1800);
+    }
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).then(() => showToast('تم النسخ: ' + txt));
+    }
+    async function refreshFromApi() {
+      try {
+        const res = await fetch('/api/brief');
+        if (!res.ok) throw new Error('offline');
+        const data = await res.json();
+        document.getElementById('apiState').textContent = 'متصل بـ Render';
+        document.getElementById('auditOutput').textContent =
+          'آخر تشغيل: ' + data.generated_utc + ' | صفقات نشطة: ' + data.deals_count + ' | الحالة: ' + data.status;
+        showToast('تم تحديث البيانات من SQLite');
+      } catch (e) {
+        showToast('يعمل حالياً بالوضع المحلي (Offline PWA)');
+      }
+    }
+  </script>
+</body>
+</html>
